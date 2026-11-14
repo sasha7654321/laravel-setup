@@ -6,5 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class File extends Model
 {
-    //
+    protected $fillable = [
+        'file_path',
+        'original_name',
+        'fileable_id',
+        'fileable_type',
+    ];
+    
+    public function fileable()
+    {
+        return $this->morphTo();
+    }
 }
