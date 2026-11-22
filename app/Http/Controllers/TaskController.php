@@ -8,6 +8,8 @@ use App\Http\Resources\TaskResource;
 use App\Models\Task;
 use Illuminate\Http\Request;
 
+use App\Events\TaskCreated;
+
 class TaskController extends Controller
 {
     // список задач з пагінацією
@@ -22,6 +24,8 @@ class TaskController extends Controller
     public function store(StoreTaskRequest $request)
     {
         $task = Task::create($request->validated());
+
+        TaskCreated::dispatch($task);
 
         return new TaskResource($task);
     }
